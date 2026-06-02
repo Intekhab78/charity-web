@@ -1,0 +1,89 @@
+/* Change arrow color */
+.swiper-button-next,
+.swiper-button-prev {
+  color: #f1304a ; /* your custom color */
+}
+
+/* Optional: Hover color */
+/* .swiper-button-next:hover,
+.swiper-button-prev:hover {
+  color: #ffffff !important;
+  background: #f1304a;
+  border-radius: 50%;
+  padding: 15px;
+  transition: 0.3s ease-in-out;
+} */
+ 
+.swiper-button-next:after,
+.swiper-button-prev:after {
+  font-size: 26px ;
+}
+/* Move pagination above slider */
+.hero-swiper .swiper-pagination {
+  bottom: auto ;
+  bottom: 100px !important; /* adjust as needed */
+  z-index: 50 !important;
+}
+
+/* Optional: center it nicely */
+.swiper-pagination-bullets {
+  @apply flex justify-center;
+  
+}
+.swiper-pagination-bullet {
+  background: white !important;   /* visible on dark background */
+  opacity: 0.7;
+}
+
+.swiper-pagination-bullet-active {
+  background: #c28b5a !important; /* highlight color */
+  opacity: 1;
+}
+.swiper-pagination {
+  z-index: 50 !important;
+}
+
+
+
+
+/* Hero Swiper pagination */
+/* .hero-swiper .swiper-pagination {
+  position: absolute !important;
+  bottom: 20px !important;
+  left: 0;
+  right: 0;
+  z-index: 20;
+} */
+
+/* HERO slider */
+/* .swiper-hero .swiper-pagination {
+  top: 40px !important;
+  bottom: auto !important;
+} */
+
+/* PRODUCT slider */
+/* .swiper-products .swiper-pagination {
+  bottom: 20px !important;
+  top: auto !important;
+} */
+
+/* TESTIMONIAL slider */
+/* .swiper-testimonial .swiper-pagination {
+  top: 50% !important;
+  transform: translateY(-50%);
+} */
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.4s ease-out;
+}

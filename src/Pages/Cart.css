@@ -1,0 +1,186 @@
+.share-details-hero {
+    min-height: 118px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        linear-gradient(rgba(15, 23, 42, 0.62), rgba(15, 23, 42, 0.62)),
+        url("/assets/images/quick/Adds-img2.png") center/cover no-repeat;
+}
+
+.share-details-hero h1 {
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.share-details-page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 64px 18px 56px;
+    color: #007a40;
+}
+
+.share-details-back {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    border-radius: 50%;
+    background: #00924d;
+    color: #ffffff;
+    font-size: 18px;
+}
+
+.share-details-card {
+    margin-bottom: 26px;
+    text-align: center;
+}
+
+.share-details-card h2 {
+    margin-bottom: 22px;
+    color: #008000;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.share-details-qty {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.share-details-qty input {
+    width: 68px;
+    height: 42px;
+    border: 1px solid #d1d5db;
+    border-radius: 2px;
+    text-align: center;
+    color: #111827;
+}
+
+.share-details-qty button,
+.share-details-actions button,
+.share-details-delete,
+.share-details-empty button {
+    height: 34px;
+    border-radius: 3px;
+    background: #00924d;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.share-details-qty button {
+    min-width: 120px;
+    background: #e2a43a;
+}
+
+.share-details-rows {
+    display: grid;
+    gap: 8px;
+}
+
+.share-details-row {
+    display: grid;
+    grid-template-columns: 34px 1fr 1fr 120px 122px 138px 92px;
+    align-items: center;
+    gap: 5px;
+}
+
+.share-details-index {
+    color: #00924d;
+    font-weight: 800;
+    text-align: center;
+}
+
+.share-details-row input,
+.share-details-row select {
+    height: 26px;
+    border: 1px solid #d1d5db;
+    border-radius: 3px;
+    padding: 0 9px;
+    color: #374151;
+    font-size: 12px;
+}
+
+.share-details-row input[readonly] {
+    background: #e5e7eb;
+    text-align: center;
+}
+
+.share-details-reg {
+    color: #00924d;
+    font-size: 12px;
+    text-align: center;
+}
+
+.share-details-delete {
+    width: 92px;
+}
+
+.share-details-summary {
+    display: flex;
+    justify-content: flex-start;
+    gap: 100px;
+    margin: 8px 0 16px 34px;
+    color: #00924d;
+    font-size: 14px;
+}
+
+.share-details-actions {
+    display: flex;
+    gap: 20px;
+    margin-left: 34px;
+}
+
+.share-details-actions button {
+    width: 226px;
+}
+
+.share-details-empty {
+    text-align: center;
+}
+
+.share-details-empty p {
+    margin-bottom: 18px;
+    color: #374151;
+    font-weight: 700;
+}
+
+.share-details-empty button {
+    padding: 0 20px;
+}
+
+@media (max-width: 860px) {
+    .share-details-row {
+        grid-template-columns: 28px 1fr;
+    }
+
+    .share-details-row>* {
+        width: 100%;
+    }
+
+    .share-details-reg,
+    .share-details-delete {
+        grid-column: 2;
+    }
+
+    .share-details-summary,
+    .share-details-actions {
+        margin-left: 0;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .share-details-actions button {
+        width: 100%;
+    }
+}
