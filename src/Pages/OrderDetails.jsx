@@ -190,6 +190,7 @@ const OrderDetails = () => {
 
   const [fetchedOrder, setFetchedOrder] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [previewMedia, setPreviewMedia] = useState(null);
 
   // Read order from location state or localStorage
   const localOrder = useMemo(() => {
@@ -404,37 +405,72 @@ const OrderDetails = () => {
           )}
         </div>
 
-        {/* REGISTERED SHAREHOLDER DETAILS (ALWAYS RENDERED) */}
+        {/* LIVE QURBANI EXECUTION MEDIA PROOF GALLERY (FEATURE 1.1) */}
         <div className="pt-6 border-t border-slate-200 mt-6">
           <h2 className="text-sm font-bold text-slate-800 uppercase tracking-wider mb-3 flex items-center gap-2">
-            <Users size={16} className="text-[#c28b5a]" /> Registered Shareholder Details ({order.shareholders.length})
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            Qurbani Execution Media Proof Gallery (Photos & Videos)
           </h2>
 
-          <div className="overflow-x-auto rounded-xl border border-slate-200">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-slate-100 text-slate-600 font-bold uppercase text-[10.5px]">
-                <tr>
-                  <th className="p-3 w-12 text-center">#</th>
-                  <th className="p-3">Shareholder Name</th>
-                  <th className="p-3">Mobile No.</th>
-                  <th className="p-3">Objective</th>
-                  <th className="p-3 text-center">Reg Code</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200 bg-white">
-                {order.shareholders.map((sh, idx) => (
-                  <tr key={idx} className="hover:bg-slate-50">
-                    <td className="p-3 text-center font-bold text-slate-500">{idx + 1}</td>
-                    <td className="p-3 font-semibold text-slate-800">{sh.name || order.customer_name || "Mohit Maurya"}</td>
-                    <td className="p-3 text-slate-600">{sh.mobile || order.phone || "—"}</td>
-                    <td className="p-3 font-bold text-emerald-700 uppercase">{sh.objective || "QURBANI"}</td>
-                    <td className="p-3 text-center font-mono font-bold text-[#0d3058]">{sh.regCode || `REG/2026/${order.order_id.slice(-4)}/${idx + 1}`}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          {(!order.media_proofs || order.media_proofs.length === 0) ? (
+            <div className="bg-emerald-50/60 border border-emerald-100 p-5 rounded-2xl text-center space-y-2">
+              <div className="w-10 h-10 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto font-bold text-lg">
+                📸
+              </div>
+              <p className="text-xs font-bold text-emerald-900">Execution Proof Media Pending</p>
+              <p className="text-[11.5px] text-emerald-700 max-w-md mx-auto">
+                Media proofs (photos/videos) will be uploaded by the slaughterhouse team as soon as your Qurbani is performed on the assigned date.
+              </p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+              {order.media_proofs.map((proof, idx) => {
+                const proofSrc = getItemImageSrc(proof.url, constantApi.imageUrl);
+                return (
+                  <div
+                    key={idx}
+                    onClick={() => setPreviewMedia(proofSrc)}
+                    className="group relative bg-slate-900 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition cursor-pointer border border-slate-200 aspect-video flex items-center justify-center"
+                  >
+                    {proof.type === "video" ? (
+                      <video src={proofSrc} className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition duration-300" />
+                    ) : (
+                      <ImageWithFallback src={proofSrc} alt={proof.caption || "Qurbani Execution Proof"} className="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                    )}
+
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex flex-col justify-end p-2.5">
+                      <span className="text-[10px] uppercase tracking-wider font-extrabold text-emerald-400">
+                        {proof.type === "video" ? "🎥 Video Proof" : "📸 Photo Proof"}
+                      </span>
+                      {proof.caption && (
+                        <p className="text-xs font-medium text-white line-clamp-1">{proof.caption}</p>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
+
+        {/* LIGHTBOX PREVIEW MODAL */}
+        {previewMedia && (
+          <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 backdrop-blur-sm" onClick={() => setPreviewMedia(null)}>
+            <div className="relative max-w-3xl w-full max-h-[85vh] bg-black rounded-2xl overflow-hidden shadow-2xl border border-slate-700 flex items-center justify-center" onClick={(e) => e.stopPropagation()}>
+              <button
+                onClick={() => setPreviewMedia(null)}
+                className="absolute top-3 right-3 z-10 w-9 h-9 bg-black/60 text-white rounded-full flex items-center justify-center hover:bg-black font-bold text-lg"
+              >
+                ✕
+              </button>
+              {previewMedia.endsWith(".mp4") || previewMedia.endsWith(".webm") ? (
+                <video src={previewMedia} controls autoPlay className="w-full max-h-[80vh] object-contain" />
+              ) : (
+                <img src={previewMedia} alt="Execution Proof Full" className="w-full max-h-[80vh] object-contain" />
+              )}
+            </div>
+          </div>
+        )}
 
         {/* FINANCIAL SUMMARY */}
         <div className="flex justify-end mt-6 pt-4 border-t border-slate-200">
