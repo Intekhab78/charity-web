@@ -1,6 +1,6 @@
 .landing-products {
     background: #ffffff;
-    padding: 56px 16px;
+    padding: 20px 16px 40px;
 }
 
 .landing-products__inner {
@@ -9,7 +9,7 @@
 }
 
 .landing-products__heading {
-    margin-bottom: 36px;
+    margin-bottom: 20px;
     text-align: center;
 }
 

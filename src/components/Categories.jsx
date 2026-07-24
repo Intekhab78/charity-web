@@ -131,8 +131,8 @@ function Categories({ currentCategory }) {
   };
 
   return (
-    <div className="py-16 bg-white pt-0 -mt-16 mx-auto ">
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 group ">
+    <div className="py-6 sm:py-8 bg-white mx-auto max-w-6xl px-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6 group">
         {visibleCategories.map((category, index) => (
             // Moved key={index} here to the outermost wrapper
             <div key={index}>
