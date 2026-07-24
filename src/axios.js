@@ -1,8 +1,9 @@
 // Issue #1 fix: baseURL now reads from Vite env vars, keeping it in sync with
 // constantApi.js and avoiding duplicate hardcoded localhost references.
 import axios from "axios";
+import constantApi from "./constantApi";
 
-const baseURL = (import.meta.env.VITE_API_BASE || "http://localhost:5620/api") + "/";
+const baseURL = constantApi.baseUrl.endsWith("/") ? constantApi.baseUrl : constantApi.baseUrl + "/";
 
 export const axios_get = async (is_token = false, endPoint, params = "") => {
     const headers = {

@@ -583,7 +583,7 @@ function CartWithPayments() {
 
                     <div className="summary-row mt-4 pt-3 border-t border-slate-100">
                       <span>Total Shares</span>
-                      <span className="font-bold text-slate-900">{totalSharesCount} NOS</span>
+                      <span className="font-bold text-slate-900">{totalSharesCount} {totalSharesCount === 1 ? 'Share' : 'Shares'}</span>
                     </div>
 
                     {/* Total */}
@@ -655,7 +655,7 @@ function CartWithPayments() {
               <div className="bg-slate-50 p-4 rounded-xl mb-5 border border-slate-200/80 space-y-2 text-sm">
                 <div className="flex justify-between">
                   <span className="text-slate-600">Total Shares:</span>
-                  <span className="font-bold text-slate-900">{totalSharesCount} NOS</span>
+                  <span className="font-bold text-slate-900">{totalSharesCount} {totalSharesCount === 1 ? 'Share' : 'Shares'}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-600">Total Amount:</span>

@@ -153,7 +153,7 @@ const OrderCard = ({ order, handleAddToCart, navigate, imageBaseUrl, OrderTracki
 
       {/* ACTIONS */}
       <div className="flex justify-end mt-3 gap-2 flex-wrap border-t pt-2">
-        {canCancelOrder(order.status) && (
+        {/* {canCancelOrder(order.status) && (
           <button
             onClick={() =>
               navigate(`/cancel-order/${order.id || order.order_id}`, { state: { order } })
@@ -173,13 +173,13 @@ const OrderCard = ({ order, handleAddToCart, navigate, imageBaseUrl, OrderTracki
           >
             View Invoice
           </button>
-        )}
+        )} */}
 
         <button
           onClick={() =>
             navigate(`/order_details/${order.order_number || order.order_id || order.id || order._id}`, { state: { order } })
           }
-          className="bg-[#c28b5a] text-white px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-[#a6754a] transition"
+          className="!bg-[#c28b5a] !text-white px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-[#a6754a] transition"
         >
           View Details
         </button>
